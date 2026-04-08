@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Trie Visualizer | Learn Data Structures</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="sidebar">
+        <div class="brand">Trie Visualizer.</div>
+        
+        <div class="educational-card">
+            <h3>📖 What is a Trie?</h3>
+            <p>A Trie (Prefix Tree) is a specialized tree data structure used for fast string searching, autocomplete, and dictionary applications.</p>
+            <div style="margin-top: 10px;">
+                <span class="badge">Insert O(w)</span>
+                <span class="badge">Find O(w)</span>
+                <span class="badge">Space O(n*w)</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <h3>Controls</h3>
+            <div class="input-group">
+                <input type="text" id="word" placeholder="Enter a word (e.g. hello)" autocomplete="off" onkeypress="handleEnter(event)">
+            </div>
+            
+            <button class="primary" onclick="insertWord()">Add Node (+)</button>
+            <div class="btn-grid">
+                <button onclick="searchWord()">Find</button>
+                <button onclick="deleteWord()">Delete</button>
+            </div>
+            <div class="btn-grid" style="margin-bottom: 24px;">
+                <button onclick="printWords()">Print All</button>
+                <button class="danger" onclick="clearTrie()">Clear Tree</button>
+            </div>
+        </div>
+
+        <div id="status">System initialized. Enter a word to begin building adding nodes.</div>
+    </div>
+
+    <div class="canvas-container">
+        <div class="background-grid"></div>
+        <svg id="svg"></svg>
+    </div>
+
+    <div class="code-panel" id="codePanel">
+        <div class="code-panel-header">
+            <span id="codePanelTitle">Code Walkthrough</span>
+            <div class="code-tabs">
+                <button class="code-tab active" onclick="switchTab('insert')">Insert</button>
+                <button class="code-tab" onclick="switchTab('search')">Search</button>
+                <button class="code-tab" onclick="switchTab('delete')">Delete</button>
+            </div>
+        </div>
+        <div class="code-body">
+            <pre id="codeDisplay"></pre>
+        </div>
+        <div class="step-controls">
+            <button class="step-btn" id="btnPrev" onclick="stepPrev()" title="Previous step">&#8592; Prev</button>
+            <button class="step-btn step-play" id="btnPlay" onclick="stepPlayPause()" title="Play / Pause">&#9654; Play</button>
+            <button class="step-btn" id="btnNext" onclick="stepNext()" title="Next step">Next &#8594;</button>
+        </div>
+        <div class="step-info" id="stepInfo">Run an operation to see step-by-step execution.</div>
+    </div>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
